@@ -1,139 +1,144 @@
-# SEO Lens — Instant On-Page SEO Auditor & Remediation Toolkit
+# SEO Lens — On-Page SEO Auditor for Chrome
 
-> A production-grade Google Chrome Manifest V3 browser extension that performs an instant, on-page SEO audit of any active website and generates an actionable diagnostic report detailing the exact code changes needed to improve search visibility.
+SEO Lens is a Chrome Extension built with **Manifest V3** that inspects the active webpage's DOM, checks common on-page SEO signals, assigns a weighted diagnostic score, and produces developer-focused recommendations and exportable reports.
 
-![SEO Lens Architecture](icons/icon-128.png)
+> **Scope:** SEO Lens is a technical auditing aid. Its score is an internal heuristic, not a Google ranking score or a guarantee of search performance. It does not replace Search Console, analytics, a crawler, or a full accessibility/security review.
 
----
+## Features
 
-## 🌟 Key Features
+### Page and metadata inspection
+- Reads page information from the active tab in the browser.
+- Checks title and meta description presence/length, canonical URL, robots directives, character encoding, language and viewport configuration.
+- Reviews heading structure from `<h1>` through `<h6>`, including missing, empty and skipped heading levels.
+- Checks image alternative text and whether width/height attributes are present.
+- Reviews internal/external links, generic anchor text, insecure HTTP links on HTTPS pages, and `rel` attributes on links opened in a new tab.
+- Extracts structured-data information from JSON-LD and previews Open Graph/social metadata.
 
-### 1. 🔍 Real-Time DOM Inspection (Manifest V3)
-- Extracts live page data directly in the browser without external crawlers or third-party API dependencies.
-- **Metadata & Indexability**: Title length with pixel truncation warnings, meta description presence and bounds (120–160 chars), canonical URL verification, robots directives (`noindex` / `nofollow` blocker alerts), charset, and mobile viewport configuration.
-- **Heading Hierarchy Visualizer**: Sequential analysis of all `<h1>` through `<h6>` tags, enforcing single primary `<h1>` rules, flagging empty headings, and detecting skipped levels (e.g., `<h1>` followed directly by `<h3>`).
-- **Image Optimization & CLS Prevention**: Identifies missing `alt` attributes, checks for decorative `alt=""` markup, and flags missing `width`/`height` dimensions that trigger Cumulative Layout Shift penalties.
-- **Link Profile & Security**: Audits internal vs. external links, catches non-descriptive anchor text (`click here`, `read more`, empty links), ensures `rel="noopener noreferrer"` on `_blank` links, and alerts on insecure `http://` links on HTTPS pages.
-- **Structured Data & Social Cards**: Parses and validates Schema.org JSON-LD scripts (`@type` detection) and displays simulated live Google SERP desktop snippets and Open Graph social cards.
+### Scoring and recommendations
+- Groups findings by severity (Critical, Warning and Passed).
+- Calculates a weighted score across metadata, content/headings, images, links and structured data/social metadata.
+- Provides actionable suggestions and copyable example markup where supported.
+- Includes an in-page locator for selected heading and image findings.
 
-### 2. 📊 Weighted 0–100 SEO Health Scoring & Categorization
-Evaluates findings against standard search engine guidelines, categorizing issues by severity:
-- 🔴 **Critical (P0)**: Severe indexation roadblocks or ranking penalties (missing title, active `noindex` directive, missing `<h1>`, 100% missing image alt attributes, broken JSON-LD syntax).
-- 🟡 **Warning (P1)**: Suboptimal configurations (title over 60 chars, missing meta description, skipped heading levels, external links missing `noopener`, generic anchor text).
-- 🟢 **Passed**: Fully compliant elements adhering to Google Search Central best practices.
+### Reports and exports
+- Opens a full-page audit report with print styles for saving as PDF through the browser.
+- Supports JSON, CSV and Markdown checklist exports.
+- Includes local sample pages and a Node-based test server for manual testing.
 
-**Composite Health Score Algorithm:**
-$$\text{Score} = \sum (\text{Category Score} \times \text{Weight})$$
-- Metadata & Indexability: **30%**
-- Content & Heading Structure: **25%**
-- Images & Media Assets: **15%**
-- Links & Navigation Architecture: **15%**
-- Structured Data & Social Protocols: **15%**
+## Architecture
 
-Includes Letter Grade benchmarks: **Grade A** (90–100), **Grade B** (80–89), **Grade C** (70–79), **Grade D** (50–69), and **Grade F** (< 50).
+The extension is organised into separate layers for page inspection, evaluation, user interface, reporting and browser coordination.
 
-### 3. 🛠️ Actionable Developer Remediation
-Translates raw diagnostic findings into step-by-step developer directives:
-- **Exact character counts**: e.g., *"Title is 82 characters (22 characters over the 60-character limit). Trim to 50–60 characters to avoid SERP truncation."*
-- **Copy-ready HTML tags**: Pre-formatted `<meta>`, `<link rel="canonical">`, and `<script type="application/ld+json">` tags with one-click **"Copy Fix"** buttons.
-- **Heading order fixes**: Pinpoints exact tags to re-order (e.g., *"Change `<h3>` to `<h2>` to maintain sequential hierarchy."*).
-
-### 4. 📋 Exportable Reports & Task Checklists
-- **Printable Executive PDF**: Full-page diagnostic report formatted with `@media print` CSS for print-to-PDF presentation.
-- **Downloadable JSON**: Machine-readable audit schema containing raw metrics, scores, and developer tasks.
-- **Markdown Task Checklist**: One-click copyable markdown with `- [ ]` checkboxes formatted for GitHub Issues, Notion, or Jira.
-- **Downloadable CSV Spreadsheet**: Tabular export of all prioritized tasks and audit metrics for Excel and Google Sheets.
-- **🎯 In-Page Element Locator**: One-click "Locate" button in Headings and Images tabs to scroll directly to and highlight flagged elements on the active webpage.
-
----
-
-## 📁 Project Structure
-
-```
-seo-audit-extension/
-├── manifest.json              # Chrome Manifest V3 configuration
-├── package.json               # Project scripts & metadata
-├── CHROMEWEBSTORE.md          # Store listing, permissions & privacy docs
-├── README.md                  # Complete documentation & usage guide
-├── generate-icons.js          # PNG icon generation script (no dependencies)
-├── test-audit.js              # Automated verification test suite
-│
-├── icons/                     # Real pixel-perfect extension icons
-│   ├── icon-16.png
-│   ├── icon-32.png
-│   ├── icon-48.png
-│   └── icon-128.png
-│
-├── content/                   # Live DOM extraction
-│   └── page-auditor.js        # In-page auditor (metadata, headings, images, links)
-│
-├── background/                # Manifest V3 service worker
-│   └── service-worker.js      # Badge updates, storage coordination & tab management
-│
-├── popup/                     # Extension popup interface
-│   ├── popup.html             # Sleek multi-tabbed interface
-│   ├── popup.css              # Dark/light theme, SVG score meter, responsive tabs
-│   └── popup.js               # UI controller, filtering & one-click fixes
-│
-├── report/                    # Full-page diagnostic & print-ready report
-│   ├── report.html            # Standalone executive audit document
-│   ├── report.css             # Print-optimized CSS (@media print) for crisp PDFs
-│   └── report.js              # Interactive report controller & export actions
-│
-├── engine/                    # Core evaluation & scoring
-│   ├── rules.js               # 20+ search engine guideline rules & fix snippets
-│   └── scorer.js              # Weighted 0–100 scoring & task prioritization
-│
-├── utils/                     # Export helpers
-│   └── export-helpers.js      # JSON formatter, Markdown checklist & file download
-│
-└── test-site/                 # Built-in local testing environment
-    ├── good-seo.html          # High-scoring benchmark page (Grade A)
-    ├── bad-seo.html           # Defective test page with common SEO flaws (Grade D/F)
-    └── test-server.js         # Lightweight Node HTTP server for local testing
+```mermaid
+flowchart TD
+    A[Active webpage] --> B[Content script<br/>content/page-auditor.js]
+    B <--> C[Popup UI<br/>popup/popup.js]
+    C --> D[Audit rules<br/>engine/rules.js]
+    D --> E[Weighted scorer<br/>engine/scorer.js]
+    E --> F[Audit results]
+    F --> G[Chrome local storage]
+    G --> H[Full report<br/>report/report.js]
+    F --> I[Export helpers<br/>utils/export-helpers.js]
+    J[Service worker<br/>background/service-worker.js] <--> C
+    J <--> G
 ```
 
----
+### Main folders
 
-## 🚀 Installation & Loading into Google Chrome
+| Path | Responsibility |
+|---|---|
+| `manifest.json` | Chrome Manifest V3 configuration, entry points and permissions |
+| `background/` | Service worker and extension message coordination |
+| `content/` | Extracts SEO-relevant information from the page DOM |
+| `engine/` | Audit rules, finding generation and weighted scoring |
+| `popup/` | Extension popup interface and audit interaction |
+| `report/` | Full-page report presentation and report actions |
+| `utils/` | Export formatting and download helpers |
+| `icons/` | Extension icons |
+| `test-site/` | Local sample pages and test server |
+| `test-audit.js` | Automated audit/scoring/export test script |
 
-1. Open Google Chrome and navigate to:
-   ```text
-   chrome://extensions/
-   ```
-2. Enable **"Developer mode"** via the toggle switch in the top-right corner.
-3. Click the **"Load unpacked"** button in the top-left toolbar.
-4. Select the project directory:
-   ```text
-   C:\Users\Lenovo\.gemini\antigravity\scratch\seo-audit-extension
-   ```
-5. The **SEO Lens** icon will now appear in your Chrome toolbar!
+## Tech stack
 
----
+- JavaScript
+- HTML5 and CSS3
+- Chrome Extensions API — Manifest V3
+- Chrome storage and messaging APIs
+- Node.js for local testing
+- jsdom (development dependency) for DOM-based tests
 
-## 🧪 Testing the Extension
+## Installation
 
-### Run Automated Unit Tests
-To test the evaluation rules, scoring math, and report exports directly in Node.js:
+1. Download or clone this repository.
+2. Extract the downloaded ZIP if you downloaded it as an archive.
+3. Open Google Chrome and visit `chrome://extensions/`.
+4. Turn on **Developer mode**.
+5. Select **Load unpacked**.
+6. Choose the repository folder that contains `manifest.json`.
+7. Pin **SEO Lens** to the Chrome toolbar if desired.
+
+To use the extension, open a normal webpage and click the SEO Lens toolbar icon. Browser-internal pages such as `chrome://` pages cannot be audited like ordinary websites.
+
+## Run the tests
+
+Install the development dependency and run the test script from the repository root:
+
 ```bash
-node test-audit.js
+npm install
+npm test
 ```
-*Output: Verifies 100% test pass rate across both optimized and defective pages.*
 
-### Run the Local Test Server
-Launch the test server to audit sample pages locally:
+The test command runs `node test-audit.js`. The repository also includes a local sample-site server:
+
 ```bash
-node test-site/test-server.js
+npm start
 ```
-Then open Chrome and visit:
-- **Optimized Page:** `http://localhost:3000/good-seo.html` (Click SEO Lens popup to see Grade A 100/100)
-- **Defective Page:** `http://localhost:3000/bad-seo.html` (Click SEO Lens popup to see Critical P0 directives)
-- **Full Report Demo:** `http://localhost:3000/report`
+
+Then open these sample pages in Chrome and run the extension:
+
+- Optimised sample: [http://localhost:3000/good-seo.html](http://localhost:3000/good-seo.html)
+- Deliberately flawed sample: [http://localhost:3000/bad-seo.html](http://localhost:3000/bad-seo.html)
+- Report demo: [http://localhost:3000/report/report.html](http://localhost:3000/report/report.html)
+
+**Testing note:** Run the commands locally and check the terminal output before reporting a test-pass count. No test result is claimed here.
+
+## Permissions and privacy
+
+The extension manifest currently declares the following permissions:
+
+- `activeTab`
+- `scripting`
+- `storage`
+- `tabs`
+- Host access and content-script matching for `<all_urls>`
+
+These permissions allow the extension to inspect pages, coordinate tabs and store the latest audit data. Review the permissions in `manifest.json` before installing, and only use the extension on pages you are authorised to inspect.
+
+The implementation is designed to perform its audit in the browser and does not require a third-party SEO API or remote crawler. This repository documentation is not a substitute for independently reviewing the code and browser permission behaviour.
+
+## Limitations
+
+- The audit is based on the DOM and signals available to the extension at the time it runs. It may not capture every server-rendered, dynamically loaded or crawler-visible condition.
+- SEO recommendations are heuristics. Search engines use many signals that this extension does not measure.
+- A missing HTML image dimension is a diagnostic signal; it does not by itself calculate actual Cumulative Layout Shift.
+- SERP and social-card previews are simulations, not live Google or social-platform previews.
+- The extension does not guarantee indexing, rankings, traffic growth or compliance with every search engine guideline.
+
+## Future improvements
+
+- Add verified screenshots and a short demonstration recording.
+- Expand automated tests for edge cases and browser integration.
+- Add a clearer audit history and comparison workflow.
+- Continue reviewing permissions and DOM rendering safety.
+
+## Contributing
+
+Issues and pull requests are welcome. For a useful bug report, include the browser version, steps to reproduce, expected behaviour and actual behaviour. Avoid sharing private URLs, credentials or personal data from audited pages.
+
+## Project status
+
+This repository contains the extension source, documentation and local testing assets. Run the extension and test suite in your own Chrome/Node environment to verify behaviour before relying on audit results.
 
 ---
 
-## 🔒 Privacy & Security
-
-- **100% Local Execution**: All DOM inspection and rule evaluations run strictly in the user's browser sandbox.
-- **Zero Third-Party Telemetry**: No page content, cookies, or URLs are ever transmitted to any external server.
-- **Manifest V3 Compliant**: Uses modern service workers and content messaging, completely free of insecure `eval()` or remote scripts.
+**SEO Lens** — a browser-based project for exploring technical on-page SEO auditing.
