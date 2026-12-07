@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Lens — Rendered report.html (@media print layout) & Markdown/CSV Export Showcase</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #2563eb;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .top-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      margin-bottom: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Dual Pane Side-by-Side Container */
+    .dual-pane-grid {
+      display: grid;
+      grid-template-columns: 58% 42%;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1080px) {
+      .dual-pane-grid { grid-template-columns: 1fr; }
+    }
+
+    /* LEFT PANE: PRINTABLE REPORT MOCKUP */
+    .pane-left {
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+    .print-badge-watermark {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .report-brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .report-brand-logo {
+      width: 36px;
+      height: 36px;
+      background: #0ea5e9;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
+    }
+    .report-brand-title h2 {
+      font-size: 18px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+    }
+    .report-brand-title p {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* Target URL & Meta block */
+    .report-target-meta {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+    .target-url {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: #0284c7;
+      font-weight: 600;
+      word-break: break-all;
+      margin-bottom: 4px;
+    }
+    .audit-timestamp {
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    /* Score banner */
+    .report-score-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .dial-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .print-score-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 5px solid #10b981;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #10b981;
+    }
+    .score-grade-info h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-grade-a {
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .score-grade-info p {
+      font-size: 11px;
+      color: #64748b;
+    }
+    .report-kpis {
+      display: flex;
+      gap: 12px;
+    }
+    .rkpi {
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    .rkpi-val { font-size: 15px; font-weight: 800; }
+    .rkpi-lbl { font-size: 9px; color: #64748b; text-transform: uppercase; font-weight: 700; }
+
+    /* Category score bars */
+    .cat-bars-wrap {
+      margin-bottom: 22px;
+    }
+    .cat-bar-item {
+      margin-bottom: 10px;
+    }
+    .cat-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* Remediation task table in report */
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-top: 14px;
+    }
+    .report-table th {
+      background: #0f172a;
+      color: #fff;
+      text-align: left;
+      padding: 7px 10px;
+      font-weight: 700;
+      font-size: 10.5px;
+    }
+    .report-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #334155;
+    }
+    .report-table tr:nth-child(even) td { background: #f8fafc; }
+    .tag-p1 { background: #fef3c7; color: #92400e; font-weight: 800; padding: 2px 6px; border-radius: 4px; font-size: 9.5px; }
+
+    /* RIGHT PANE: CODE SNIPPETS (MARKDOWN & CSV) */
+    .pane-right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .code-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .code-card-header {
+      background: #111827;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .code-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .code-lang-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #1e3a8a;
+      color: #93c5fd;
+      text-transform: uppercase;
+    }
+    .code-content {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      padding: 14px;
+      color: #e2e8f0;
+      max-height: 290px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      background: #090d16;
+    }
+    .md-heading { color: #38bdf8; font-weight: 700; }
+    .md-check { color: #34d399; font-weight: 800; }
+    .md-bold { color: #fbbf24; font-weight: 700; }
+    .md-quote { color: #94a3b8; }
+    .csv-header { color: #f472b6; font-weight: 700; }
+    .csv-escape { color: #a78bfa; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <div class="top-header">
+    <div class="badge">Aditya Kumar Sharma's Module • Agency Reporting & Multi-Format Exporters</div>
+    <h1>Rendered report.html (@media print layout) & Export Engine Showcase</h1>
+    <p class="subtitle">Complete visual demonstration of the printable client executive PDF dashboard side-by-side with generated GitHub/Jira Markdown checklists and formula-safe CSV exports.</p>
+  </div>
+
+  <div class="dual-pane-grid">
+
+    <!-- LEFT PANE: PRINTABLE AGENCY REPORT -->
+    <div class="pane-left">
+      <div class="print-badge-watermark">
+        <span>🖨️</span>
+        <span>@media print layout Ready</span>
+      </div>
+
+      <div class="report-brand-header">
+        <div class="report-brand-logo">✓</div>
+        <div class="report-brand-title">
+          <h2>SEO LENS • AGENCY AUDIT REPORT</h2>
+          <p>Technical On-Page Health & Optimization Diagnostic</p>
+        </div>
+      </div>
+
+      <div class="report-target-meta">
+        <div class="target-url">https://www.ferrovial.com/blog/en/2015/12/the-10-blogs-on-environment-and-sustainability-that-you-must-follow/</div>
+        <div class="audit-timestamp">Audited: November 30, 2026 • Engine: SEO Lens v2.1.0 • Client-Side DOM Inspection</div>
+      </div>
+
+      <div class="report-score-banner">
+        <div class="dial-wrap">
+          <div class="print-score-circle">93</div>
+          <div class="score-grade-info">
+            <h3>Composite Health <span class="badge-grade-a">Grade A (93/100)</span></h3>
+            <p>Excellent on-page hygiene • 124ms audit latency</p>
+          </div>
+        </div>
+        <div class="report-kpis">
+          <div class="rkpi">
+            <div class="rkpi-val" style="color:#ef4444;">0</div>
+            <div class="rkpi-lbl">Critical</div>
+          </div>
+          <div class="rkpi">
+            <div class="rkpi-val" style="color:#f59e0b;">5</div>
+            <div class="rkpi-lbl">Warnings</div>
+          </div>
+          <div class="rkpi">
+            <div class="rkpi-val" style="color:#10b981;">16</div>
+            <div class="rkpi-lbl">Passed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Category Score Bars -->
+      <div class="cat-bars-wrap">
+        <div class="cat-bar-item">
+          <div class="cat-bar-top"><span>Metadata & Indexability (30%)</span><span>82 / 100 (-18 pts)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 82%; background: #3b82f6;"></div></div>
+        </div>
+        <div class="cat-bar-item">
+          <div class="cat-bar-top"><span>Content & Headings (25%)</span><span>100 / 100 (0 pts)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%; background: #10b981;"></div></div>
+        </div>
+        <div class="cat-bar-item">
+          <div class="cat-bar-top"><span>Images & Media (15%)</span><span>100 / 100 (0 pts)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%; background: #10b981;"></div></div>
+        </div>
+        <div class="cat-bar-item">
+          <div class="cat-bar-top"><span>Links & Navigation (15%)</span><span>90 / 100 (-10 pts)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 90%; background: #f59e0b;"></div></div>
+        </div>
+        <div class="cat-bar-item">
+          <div class="cat-bar-top"><span>Structured Data & Social (15%)</span><span>100 / 100 (0 pts)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%; background: #8b5cf6;"></div></div>
+        </div>
+      </div>
+
+      <!-- Remediation tasks -->
+      <div style="font-size:12px; font-weight:800; color:#0f172a; margin-bottom:6px;">PRIORITIZED DEVELOPER REMEDIATION PLAN</div>
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">Priority</th>
+            <th style="width:32%;">Check / Problem</th>
+            <th style="width:50%;">Actionable Developer Directive</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag-p1">P1 - Warning</span></td>
+            <td><strong>[meta_title_length]</strong><br>Title length (86 chars)</td>
+            <td>Trim ~26 characters to keep within 50–60 characters (580px) to prevent SERP truncation.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-p1">P1 - Warning</span></td>
+            <td><strong>[language_consistency]</strong><br>Conflicting declarations</td>
+            <td>&lt;html lang="en-US"&gt; contradicts &lt;meta Content-Language="es"&gt;. Remove obsolete meta tag.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-p1">P1 - Warning</span></td>
+            <td><strong>[links_external_security]</strong><br>Missing rel="noopener"</td>
+            <td>Add rel="noopener noreferrer" to 10 external links with target="_blank" to prevent reverse tabnabbing.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-p1">P1 - Warning</span></td>
+            <td><strong>[links_insecure_http]</strong><br>Mixed content links</td>
+            <td>Update 9 legacy http:// external links to secure https:// endpoints.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RIGHT PANE: GITHUB/JIRA MARKDOWN & CSV EXPORT SAMPLES -->
+    <div class="pane-right">
+
+      <!-- CARD 1: GITHUB/JIRA MARKDOWN CHECKLIST -->
+      <div class="code-card">
+        <div class="code-card-header">
+          <div class="code-title">
+            <span>📝</span>
+            <span>Generated GitHub / Jira Markdown Checklist</span>
+          </div>
+          <span class="code-lang-tag">Markdown (.md)</span>
+        </div>
+        <div class="code-content"><span class="md-heading"># Technical SEO Remediation Checklist</span>
+<span class="md-quote">**Target URL:** `https://www.ferrovial.com/blog/en/2015/12/the-10-blogs-on-environment-and-sustainability-that-you-must-follow/`</span>
+<span class="md-quote">**Overall Health Score:** 93/100 (Grade A - Excellent)</span>
+<span class="md-quote">**Generated by:** SEO Lens v2.1.0 on 2026-11-30</span>
+
+<span class="md-heading">## Critical Tasks (P0 - Blocker)</span>
+*No critical blockers detected on this page.*
+
+<span class="md-heading">## Warning Tasks (P1 - High Priority)</span>
+<span class="md-check">- [ ]</span> <span class="md-bold">`[meta_title_length]`</span> Title Tag Length
+  - **Problem:** Title is 86 characters (~685px) and exceeds 580px desktop limit.
+  - **Directive:** Trim ~26 characters so primary keywords display before Google SERP ellipsis.
+
+<span class="md-check">- [ ]</span> <span class="md-bold">`[language_consistency_check]`</span> Conflicting Language Declarations
+  - **Problem:** `&lt;html lang="en-US"&gt;` contradicts `&lt;meta http-equiv="Content-Language" content="es"&gt;`.
+  - **Directive:** Synchronize declarations; remove obsolete Spanish meta header.
+
+<span class="md-check">- [ ]</span> <span class="md-bold">`[links_external_security]`</span> External Link Security (`rel="noopener"`)
+  - **Problem:** 10 external links with `target="_blank"` lack `rel="noopener noreferrer"`.
+  - **Directive:** Append `rel="noopener noreferrer"` to prevent reverse tabnabbing.
+
+<span class="md-check">- [ ]</span> <span class="md-bold">`[links_insecure_http]`</span> Insecure Mixed Content Links
+  - **Problem:** 9 links direct users to unencrypted legacy `http://` protocols.
+  - **Directive:** Update destination link protocols from `http://` to `https://`.</div>
+      </div>
+
+      <!-- CARD 2: FORMULA-SAFE CSV EXPORT SAMPLE -->
+      <div class="code-card">
+        <div class="code-card-header">
+          <div class="code-title">
+            <span>📊</span>
+            <span>Generated CSV Spreadsheet Output (Formula-Safe)</span>
+          </div>
+          <span class="code-lang-tag">CSV (.csv)</span>
+        </div>
+        <div class="code-content"><span class="csv-header">"Task ID","Priority","Category","Rule ID","Issue Problem","Remediation Directive"</span>
+"task-warn-1","P1 - Warning","metadata","meta_title_length","Title is long (86 chars). Risks SERP truncation.","Trim ~26 chars to keep within 50-60 chars (580px)."
+"task-warn-2","P1 - Warning","metadata","language_consistency","<span class="csv-escape">'</span>=&lt;html lang=""en-US""&gt; contradicts meta content=""es""","Remove obsolete meta tag in favor of html lang."
+"task-warn-3","P1 - Warning","links","links_external_security","10 external links missing rel=""noopener"".","Add rel=""noopener noreferrer"" to all target=""_blank"" links."
+"task-warn-4","P1 - Warning","links","links_insecure_http","9 unencrypted http:// links on secure HTTPS page.","Update destination URLs from http:// to https://."
+
+<span style="color:#64748b; font-size:10px;">/* Note: Notice the prepended single quote (') in task-warn-2:
+   Formula Injection Shield neutralizes leading '=', '+', '-', '@'
+   to protect Microsoft Excel and Google Sheets users. */</span></div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

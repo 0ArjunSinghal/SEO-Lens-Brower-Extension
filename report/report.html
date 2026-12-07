@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Lens — Executive Diagnostic Audit & Remediation Report</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <!-- Print and Screen Toolbar -->
+  <aside class="no-print report-actions-bar">
+    <div class="report-actions-container">
+      <div class="report-brand">
+        <img src="../icons/icon-32.png" alt="SEO Lens" width="22" height="22">
+        <span>SEO Lens Diagnostic Report</span>
+      </div>
+      <div class="report-buttons">
+        <button id="btn-print-pdf" class="action-btn action-btn-primary">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16">
+            <path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/>
+          </svg>
+          Print / Save as PDF
+        </button>
+        <button id="btn-export-json" class="action-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16">
+            <path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+          </svg>
+          Download JSON
+        </button>
+        <button id="btn-export-csv" class="action-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16">
+            <path fill="currentColor" d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          Download CSV
+        </button>
+        <button id="btn-copy-markdown" class="action-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16">
+            <path fill="currentColor" d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+          </svg>
+          Copy Markdown Checklist
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Report Document Container -->
+  <main class="report-sheet">
+    <!-- Header / Executive Summary -->
+    <header class="report-header">
+      <div class="report-header-top">
+        <div class="company-tagline">
+          <span class="report-type-badge">Technical SEO Audit</span>
+          <h1 class="report-page-title">On-Page Search Visibility Diagnostic</h1>
+          <p class="target-url-line">Audited URL: <a id="report-target-url" href="#" target="_blank" rel="noopener noreferrer">https://example.com</a></p>
+          <p class="report-meta-line">Generated on <span id="report-date">--</span> via SEO Lens Manifest V3 DOM Engine</p>
+        </div>
+
+        <!-- Big Score Badge -->
+        <div class="score-card-hero">
+          <div class="score-dial">
+            <span id="rep-score-num" class="score-big-num">--</span>
+            <span class="score-max-denom">/ 100</span>
+          </div>
+          <div class="grade-banner">
+            <span id="rep-grade-badge" class="grade-pill">--</span>
+            <span id="rep-grade-label" class="grade-status">Calculating...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-cell kpi-critical">
+          <span class="kpi-number" id="kpi-crit-count">0</span>
+          <span class="kpi-label">Critical Roadblocks</span>
+        </div>
+        <div class="kpi-cell kpi-warning">
+          <span class="kpi-number" id="kpi-warn-count">0</span>
+          <span class="kpi-label">Optimization Warnings</span>
+        </div>
+        <div class="kpi-cell kpi-passed">
+          <span class="kpi-number" id="kpi-pass-count">0</span>
+          <span class="kpi-label">Passed Checks</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-number" id="kpi-words-count">0</span>
+          <span class="kpi-label">Content Word Count</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-number" id="kpi-images-count">0</span>
+          <span class="kpi-label">Total Images</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-number" id="kpi-links-count">0</span>
+          <span class="kpi-label">Total Links</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Category Breakdown Grid -->
+    <section class="section-block">
+      <h2 class="section-title">1. Category Health Scores</h2>
+      <div class="category-grid" id="category-cards-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Priority Developer Remediation Directives -->
+    <section class="section-block page-break-before">
+      <div class="section-header-flex">
+        <h2 class="section-title">2. Actionable Developer Remediation Directives</h2>
+        <span class="section-subtitle">Prioritized implementation checklist with exact code changes</span>
+      </div>
+
+      <!-- Critical Directives P0 -->
+      <div class="directives-group">
+        <div class="group-header group-crit">
+          <h3>🔴 Critical Priority (P0) — Immediate Fixes Required</h3>
+          <p>These issues cause direct search penalty risks, indexation failure, or complete SERP exclusion.</p>
+        </div>
+        <div id="critical-tasks-container" class="task-cards-list">
+          <!-- Critical Cards -->
+        </div>
+      </div>
+
+      <!-- Warnings Directives P1 -->
+      <div class="directives-group">
+        <div class="group-header group-warn">
+          <h3>🟡 High Priority (P1) — Recommended Optimizations</h3>
+          <p>Suboptimal configurations that restrict search rankings, reduce SERP click-through rates, or degrade user experience.</p>
+        </div>
+        <div id="warning-tasks-container" class="task-cards-list">
+          <!-- Warning Cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Headings & Content Architecture Breakdown -->
+    <section class="section-block page-break-before">
+      <h2 class="section-title">3. Heading Hierarchy & Semantic Structure</h2>
+      <div class="headings-overview-box">
+        <div class="heading-chips-row" id="rep-heading-chips"></div>
+        <div id="rep-headings-list" class="report-headings-list"></div>
+      </div>
+    </section>
+
+    <!-- Media & Link Health Review -->
+    <section class="section-block">
+      <h2 class="section-title">4. Media & Link Architecture Analysis</h2>
+      <div class="two-col-grid">
+        <!-- Images summary -->
+        <div class="sub-block">
+          <h3>Image Assets Audit</h3>
+          <ul class="meta-data-list" id="rep-images-summary"></ul>
+        </div>
+        <!-- Links summary -->
+        <div class="sub-block">
+          <h3>Link Profile Audit</h3>
+          <ul class="meta-data-list" id="rep-links-summary"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Passed Compliance Checklist -->
+    <section class="section-block">
+      <h2 class="section-title">5. Verified Conformance Checks</h2>
+      <div id="passed-checks-container" class="passed-grid">
+        <!-- Passed items -->
+      </div>
+    </section>
+
+    <!-- Report Footer -->
+    <footer class="report-footer">
+      <div class="footer-left">
+        <strong>SEO Lens Extension</strong> • On-Page Diagnostic Engine (Manifest V3)
+      </div>
+      <div class="footer-right">
+        Report generated directly in-browser without third-party crawlers
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">Copied to clipboard!</div>
+
+  <!-- Scripts -->
+  <script src="../engine/rules.js"></script>
+  <script src="../engine/scorer.js"></script>
+  <script src="../utils/export-helpers.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

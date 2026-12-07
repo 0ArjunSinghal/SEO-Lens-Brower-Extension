@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Lens Guide: On-Page SEO Audit Best Practices</title>
+  <meta name="description" content="Discover comprehensive on-page SEO best practices for developers. Learn to audit meta tags, heading hierarchies, image alt attributes, and link structures.">
+  <link rel="canonical" href="http://localhost:3000/good-seo.html">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SEO Lens Guide: On-Page SEO Audit Best Practices">
+  <meta property="og:description" content="Master developer-friendly on-page SEO diagnostics and actionable code remediation.">
+  <meta property="og:image" content="http://localhost:3000/og-preview.jpg">
+  <meta property="og:url" content="http://localhost:3000/good-seo.html">
+  <meta property="og:type" content="article">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEO Lens Guide: On-Page SEO Audit Best Practices">
+  <meta name="twitter:description" content="Master developer-friendly on-page SEO diagnostics and actionable code remediation.">
+  <meta name="twitter:image" content="http://localhost:3000/twitter-preview.jpg">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "SEO Lens Guide: On-Page SEO Audit Best Practices",
+    "description": "Comprehensive developer guide to on-page search engine optimization and DOM inspection.",
+    "author": {
+      "@type": "Organization",
+      "name": "SEO Lens Team"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SEO Lens"
+    }
+  }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #1e293b; }
+    h1 { color: #0f172a; font-size: 2.2rem; margin-bottom: 0.5rem; }
+    h2 { color: #1e293b; margin-top: 2rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.3rem; }
+    h3 { color: #334155; margin-top: 1.5rem; }
+    img { border-radius: 8px; max-width: 100%; height: auto; margin: 15px 0; }
+    code { background-color: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>On-Page Search Engine Optimization: Developer Handbook</h1>
+    <p><em>Published on October 28, 2026 by the Technical SEO Engineering Team</em></p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. The Foundation of Metadata Architecture</h2>
+      <p>Modern search bots rely heavily on clear, unambiguous HTML metadata embedded in the document head. The title tag remains the single strongest query-relevance matching factor, while the meta description directly drives organic click-through rate (CTR) in search engine result pages (SERPs).</p>
+      
+      <h3>Optimal Title and Description Lengths</h3>
+      <p>Google desktop search snippets allocate approximately 580 to 600 pixels of horizontal width for the title element, which translates to roughly 50 to 60 characters. Descriptions should ideally range between 120 and 160 characters to avoid abrupt truncation while fully utilizing available SERP real estate.</p>
+
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400' style='background:%2310b981'><text x='50%25' y='50%25' fill='white' font-size='24' dominant-baseline='middle' text-anchor='middle'>SEO Meta Architecture Diagram</text></svg>"
+           alt="Diagram illustrating optimal HTML metadata structure and SERP snippet length limits"
+           width="800"
+           height="400"
+           loading="lazy">
+    </section>
+
+    <section>
+      <h2>2. Heading Hierarchy and Semantic Nesting</h2>
+      <p>A web document functions like an outline. A single <code>&lt;h1&gt;</code> must represent the overarching theme of the page. Subsections must be introduced with <code>&lt;h2&gt;</code> elements, and subordinate details within those sections must use <code>&lt;h3&gt;</code> tags without skipping levels.</p>
+
+      <h3>Why Heading Level Jumps Hurt SEO and Accessibility</h3>
+      <p>Screen reader assistive technologies allow visually impaired users to jump sequentially between sections using keyboard shortcuts. Skipping from an H1 directly to an H3 confuses screen readers and indicates sloppy document construction to search bot crawlers.</p>
+    </section>
+
+    <section>
+      <h2>3. Image Optimization and Cumulative Layout Shift</h2>
+      <p>Every non-decorative visual asset requires an informative <code>alt</code> attribute describing its subject matter. Furthermore, declaring explicit <code>width</code> and <code>height</code> attributes allows modern browsers to calculate aspect ratios upfront, completely eliminating Cumulative Layout Shift (CLS) layout jank.</p>
+
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400' style='background:%233b82f6'><text x='50%25' y='50%25' fill='white' font-size='24' dominant-baseline='middle' text-anchor='middle'>Cumulative Layout Shift Prevention</text></svg>"
+           alt="Visual comparison showing how explicit width and height attributes prevent unexpected layout shifts"
+           width="800"
+           height="400"
+           loading="lazy">
+    </section>
+
+    <section>
+      <h2>4. Descriptive Link Structures and Outbound Security</h2>
+      <p>Links are the connective tissue of the World Wide Web. Search engines use anchor text as a primary relevance signal for target destinations. Using generic phrases like "click here" squanders valuable contextual signals.</p>
+      <p>For more insights, review our <a href="https://developers.google.com/search/docs" target="_blank" rel="noopener noreferrer">Official Google Search Central Documentation</a> or inspect our <a href="http://localhost:3000/good-seo.html#headings">Heading Hierarchy Section</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 SEO Lens. Built with Chrome Manifest V3.</p>
+  </footer>
+</body>
+</html>

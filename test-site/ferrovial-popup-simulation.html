@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferrovial Blog Audit — SEO Lens Popup, 580px SERP Preview & Locate DOM Highlight</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0f172a;
+      padding: 0;
+      margin: 0;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    /* Chrome Browser Shell Window */
+    .browser-window {
+      width: 100%;
+      min-height: 100vh;
+      background: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Browser Chrome Toolbar */
+    .browser-top {
+      background: #dee1e6;
+      border-bottom: 1px solid #c7cacf;
+      user-select: none;
+    }
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      padding: 8px 10px 0 10px;
+      gap: 6px;
+    }
+    .tab {
+      background: #e8eaed;
+      padding: 8px 16px;
+      border-radius: 8px 8px 0 0;
+      font-size: 12px;
+      color: #5f6368;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 260px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .tab.active {
+      background: #ffffff;
+      color: #202124;
+      font-weight: 500;
+      box-shadow: 0 -1px 3px rgba(0,0,0,0.08);
+    }
+    .tab-favicon {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+    }
+    .nav-bar {
+      background: #ffffff;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      color: #5f6368;
+      font-size: 14px;
+    }
+    .omnibox {
+      flex: 1;
+      background: #f1f3f4;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: #202124;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .omnibox .lock { color: #1e8e3e; font-size: 12px; }
+    .omnibox .url-domain { color: #202124; font-weight: 600; }
+    .omnibox .url-path { color: #5f6368; }
+    .toolbar-extensions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ext-icon-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #0ea5e9;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 0 0 2px #38bdf8;
+      cursor: pointer;
+    }
+
+    /* Webpage Content Area */
+    .viewport-content {
+      position: relative;
+      flex: 1;
+      background: #ffffff;
+      display: flex;
+    }
+
+    /* Ferrovial Simulated Page */
+    .webpage-mock {
+      flex: 1;
+      padding: 40px 60px 80px 80px;
+      max-width: 860px;
+    }
+    .fv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+    .fv-logo {
+      font-size: 26px;
+      font-weight: 900;
+      color: #002b49;
+      letter-spacing: -0.5px;
+    }
+    .fv-category {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #0081c9;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* TARGET H1 WITH ACTIVE LOCATE HIGHLIGHT */
+    .fv-h1-target {
+      font-size: 34px;
+      line-height: 1.25;
+      color: #0f172a;
+      font-weight: 800;
+      margin-bottom: 16px;
+      position: relative;
+      padding: 10px 14px;
+      border-radius: 6px;
+
+      /* THE LOCATE HIGHLIGHT STYLING */
+      outline: 4px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.08);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25), 0 8px 24px rgba(245, 158, 11, 0.2);
+      animation: pulseHighlight 2s infinite ease-in-out;
+    }
+    @keyframes pulseHighlight {
+      0%, 100% { outline-color: #f59e0b; }
+      50% { outline-color: #fbbf24; }
+    }
+
+    .locate-tooltip-badge {
+      position: absolute;
+      top: -14px;
+      right: 14px;
+      background: #f59e0b;
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .fv-meta {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .fv-meta span { font-weight: 600; color: #334155; }
+    .fv-body-lead {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #334155;
+      margin-bottom: 20px;
+    }
+    .fv-body-text {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+
+    /* THE OPEN EXTENSION POPUP OVERLAY */
+    .popup-overlay-container {
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      width: 440px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      overflow: hidden;
+      z-index: 100;
+      font-size: 13px;
+    }
+
+    /* Popup Header */
+    .popup-header {
+      background: #1e293b;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+    }
+    .popup-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .popup-logo {
+      width: 22px;
+      height: 22px;
+      background: #0ea5e9;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #fff;
+      font-size: 12px;
+    }
+    .popup-title-wrap h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .popup-title-wrap p {
+      font-size: 10.5px;
+      color: #94a3b8;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .popup-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-audit {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-report {
+      background: #10b981;
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Score Dial & Stats Area */
+    .popup-hero {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid #1e293b;
+    }
+    .score-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: conic-gradient(#10b981 0% 93%, #334155 93% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .score-circle-inner {
+      width: 58px;
+      height: 58px;
+      background: #0f172a;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #10b981;
+      line-height: 1;
+    }
+    .score-scale {
+      font-size: 8.5px;
+      color: #64748b;
+      margin-top: 1px;
+    }
+    .hero-meta h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .grade-badge-a {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .hero-meta p {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+    .severity-pills {
+      display: flex;
+      gap: 6px;
+    }
+    .pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 9999px;
+    }
+    .pill-crit { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .pill-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .pill-pass { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+    /* Tabbed Navigation Bar */
+    .popup-tabs {
+      display: flex;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 0 10px;
+    }
+    .p-tab {
+      padding: 9px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .p-tab.active {
+      color: #38bdf8;
+      border-bottom-color: #38bdf8;
+    }
+
+    /* Tab Content Body */
+    .popup-body {
+      padding: 14px;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+
+    /* 580px Google SERP Preview Card */
+    .serp-container {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .serp-header-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #38bdf8;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .google-mock-card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #202124;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+    .google-url {
+      font-size: 11.5px;
+      color: #202124;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 3px;
+    }
+    .google-url span { color: #5f6368; }
+    
+    /* Truncated Google Title */
+    .google-title {
+      font-size: 17px;
+      color: #1a0dab;
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+    .google-title .trunc-highlight {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      border-bottom: 2px dashed #ef4444;
+    }
+    .google-desc {
+      font-size: 12.5px;
+      color: #4d5156;
+      line-height: 1.4;
+    }
+
+    /* 580px Meter Visual */
+    .pixel-meter-wrap {
+      margin-top: 10px;
+      background: #0f172a;
+      border-radius: 6px;
+      padding: 8px 10px;
+      border: 1px solid #334155;
+    }
+    .pixel-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #334155;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .pixel-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #10b981 0% 75%, #ef4444 75% 100%);
+    }
+    .pixel-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+    }
+    .pixel-stats .current { color: #f87171; font-weight: 700; }
+    .pixel-stats .max { color: #94a3b8; }
+
+    /* Issue Card with ACTIVE LOCATE BUTTON */
+    .issue-item {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .issue-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    .issue-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .issue-desc {
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .btn-locate-active {
+      background: #f59e0b;
+      color: #000;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+      animation: buttonGlow 1.5s infinite alternate;
+    }
+    @keyframes buttonGlow {
+      from { box-shadow: 0 0 4px #f59e0b; }
+      to { box-shadow: 0 0 14px #f59e0b; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="browser-window">
+    <!-- Browser Top Bar -->
+    <div class="browser-top">
+      <div class="tabs-bar">
+        <div class="tab">
+          <span>Cars24: Buy & Sell Cars</span>
+        </div>
+        <div class="tab active">
+          <div class="tab-favicon" style="background:#0081c9;"></div>
+          <span>The 10 blogs on environment and...</span>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-buttons">
+          <span>←</span>
+          <span>→</span>
+          <span>⟳</span>
+        </div>
+        <div class="omnibox">
+          <span class="lock">🔒</span>
+          <span class="url-domain">https://www.ferrovial.com</span>
+          <span class="url-path">/blog/en/2015/12/the-10-blogs-on-environment-and-sustainability-that-you-must-follow/</span>
+        </div>
+        <div class="toolbar-extensions">
+          <div class="ext-icon-badge" title="SEO Lens Active">🔍</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Webpage Viewport -->
+    <div class="viewport-content">
+      <!-- Simulated Ferrovial Live Blog Post -->
+      <div class="webpage-mock">
+        <div class="fv-header">
+          <div class="fv-logo">ferrovial</div>
+          <div style="font-size:12px; color:#64748b; font-weight:600;">Blog &gt; Sustainability &gt; Environment</div>
+        </div>
+
+        <div class="fv-category">Environment & Innovation</div>
+
+        <!-- TARGET H1 WITH THE PULSING LOCATE HIGHLIGHT -->
+        <h1 class="fv-h1-target">
+          The 10 blogs on environment and sustainability that you must follow
+          <div class="locate-tooltip-badge">🎯 SEOLens Target: &lt;h1&gt; (Locate Active)</div>
+        </h1>
+
+        <div class="fv-meta">
+          <div>By <span>Ferrovial Editorial</span></div>
+          <div>Published: <span>December 2015</span></div>
+          <div>Reading time: <span>5 min</span></div>
+        </div>
+
+        <p class="fv-body-lead">
+          Sustainability and ecological stewardship have transitioned from peripheral corporate initiatives to central strategic priorities. For engineers, infrastructure specialists, and environmental professionals, staying informed requires curating reliable, peer-reviewed, and forward-looking publications.
+        </p>
+        <p class="fv-body-text">
+          Below, we examine ten essential blogs and independent knowledge platforms tackling climate resilience, circular economy frameworks, renewable energy transitions, and urban sustainability metrics.
+        </p>
+      </div>
+
+      <!-- THE OPEN EXTENSION POPUP OVERLAY -->
+      <div class="popup-overlay-container">
+        <!-- Header -->
+        <div class="popup-header">
+          <div class="popup-brand">
+            <div class="popup-logo">✓</div>
+            <div class="popup-title-wrap">
+              <h2>SEO Lens</h2>
+              <p>https://www.ferrovial.com/blog/en/2015/12/the-10...</p>
+            </div>
+          </div>
+          <div class="popup-actions">
+            <button class="btn-audit">⟳ Audit</button>
+            <button class="btn-report">↗ Report</button>
+          </div>
+        </div>
+
+        <!-- Score Dial -->
+        <div class="popup-hero">
+          <div class="score-circle">
+            <div class="score-circle-inner">
+              <div class="score-val">93</div>
+              <div class="score-scale">/ 100</div>
+            </div>
+          </div>
+          <div class="hero-meta">
+            <h3>Composite Score <span class="grade-badge-a">A • EXCELLENT</span></h3>
+            <p>124ms execution • Google Guidelines</p>
+            <div class="severity-pills">
+              <span class="pill pill-crit">0 CRITICAL</span>
+              <span class="pill pill-warn">5 WARNINGS</span>
+              <span class="pill pill-pass">16 PASSED</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="popup-tabs">
+          <div class="p-tab">Overview</div>
+          <div class="p-tab">Issues (5)</div>
+          <div class="p-tab active">SERP Preview</div>
+          <div class="p-tab">Social</div>
+          <div class="p-tab">Links (80)</div>
+        </div>
+
+        <!-- Popup Body -->
+        <div class="popup-body">
+          <!-- 580px Google SERP Simulator -->
+          <div class="serp-container">
+            <div class="serp-header-label">
+              <span>Google Desktop SERP Simulator</span>
+              <span style="color:#f87171; font-size:10px;">TRUNCATED (>580px)</span>
+            </div>
+
+            <div class="google-mock-card">
+              <div class="google-url">
+                https://www.ferrovial.com <span>› blog › en › 2015/12</span>
+              </div>
+              <!-- Visual Truncation Demonstration -->
+              <div class="google-title">
+                The 10 blogs on environment and sustainability that you must follow - Ferrovial's b<span class="trunc-highlight">...</span>
+              </div>
+              <div class="google-desc">
+                Find out the 10 blogs on environment and sustainability that you must follow in English...
+              </div>
+            </div>
+
+            <!-- Pixel Meter -->
+            <div class="pixel-meter-wrap">
+              <div class="pixel-bar-bg">
+                <div class="pixel-bar-fill"></div>
+              </div>
+              <div class="pixel-stats">
+                <span class="current">Title Width: 685px (86 chars)</span>
+                <span class="max">Max Visible: ~580px (~60 chars)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Remediation Task with LOCATE BUTTON -->
+          <div class="issue-item">
+            <div class="issue-item-top">
+              <span class="issue-title">⚠️ Title Tag Truncation Warning (P1)</span>
+              <button class="btn-locate-active">🎯 Locate in DOM [Active]</button>
+            </div>
+            <div class="issue-desc">
+              Page title is 86 characters (~685px wide). Content beyond 580px is cut off with an ellipsis on desktop Google search results. Trim ~26 characters to ensure primary keywords remain visible.
+            </div>
+            <div style="font-size:10.5px; color:#38bdf8; font-family:monospace; background:#0f172a; padding:6px 8px; border-radius:4px;">
+              Target: document.querySelector('h1')
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

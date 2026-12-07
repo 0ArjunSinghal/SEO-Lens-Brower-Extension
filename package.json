@@ -1,0 +1,26 @@
+{
+  "name": "seo-lens-extension",
+  "version": "1.0.0",
+  "description": "Instant on-page SEO audit Chrome extension with real-time DOM extraction, 0–100 health scoring, and actionable developer code fixes.",
+  "main": "background/service-worker.js",
+  "scripts": {
+    "test": "node test-audit.js",
+    "start": "node test-site/test-server.js",
+    "icons": "node generate-icons.js"
+  },
+  "keywords": [
+    "seo",
+    "audit",
+    "chrome-extension",
+    "manifest-v3",
+    "on-page-seo",
+    "developer-tools",
+    "headings-analyzer",
+    "alt-text-checker"
+  ],
+  "author": "Antigravity Engineering",
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

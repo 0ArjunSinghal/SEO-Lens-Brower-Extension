@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Lens</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="../icons/icon-32.png" alt="SEO Lens" class="brand-logo" width="24" height="24">
+        <div class="brand-text">
+          <span class="brand-name">SEO Lens</span>
+          <span id="current-url" class="page-url" title="Audited Page">Detecting page...</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-reaudit" class="btn btn-icon" title="Run fresh re-audit">
+          <svg class="icon" viewBox="0 0 24 24" width="16" height="16">
+            <path fill="currentColor" d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+          </svg>
+          <span>Audit</span>
+        </button>
+        <button id="btn-full-report" class="btn btn-primary" title="Open Full Screen Report">
+          <svg class="icon" viewBox="0 0 24 24" width="16" height="16">
+            <path fill="currentColor" d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+          </svg>
+          <span>Report</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Score Overview Banner -->
+    <section class="score-banner">
+      <div class="score-radial-wrapper">
+        <svg class="score-svg" viewBox="0 0 100 100">
+          <circle class="score-bg-circle" cx="50" cy="50" r="40" stroke-width="8"></circle>
+          <circle id="score-meter" class="score-meter-circle" cx="50" cy="50" r="40" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+        </svg>
+        <div class="score-inner">
+          <span id="score-number" class="score-number">--</span>
+          <span class="score-label">/ 100</span>
+        </div>
+      </div>
+
+      <div class="score-details">
+        <div class="score-grade-row">
+          <span id="score-grade" class="grade-badge">--</span>
+          <span id="score-status" class="grade-text">Analyzing page...</span>
+        </div>
+        <p class="score-subtext">Composite on-page SEO health score based on Google guidelines.</p>
+        
+        <div class="summary-pills">
+          <span id="pill-critical" class="pill pill-critical">0 Critical</span>
+          <span id="pill-warning" class="pill pill-warning">0 Warnings</span>
+          <span id="pill-passed" class="pill pill-passed">0 Passed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Progress Bars -->
+    <section class="category-bars" id="category-bars">
+      <!-- Populated dynamically -->
+    </section>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="tab-remediation">Directives</button>
+      <button class="tab-btn" data-tab="tab-headings">Headings</button>
+      <button class="tab-btn" data-tab="tab-images">Images</button>
+      <button class="tab-btn" data-tab="tab-links">Links</button>
+      <button class="tab-btn" data-tab="tab-serp">SERP & Social</button>
+      <button class="tab-btn" data-tab="tab-export">Export</button>
+    </nav>
+
+    <!-- Tab Content Panes -->
+    <main class="tab-content-area">
+      <!-- 1. Remediation Checklist Tab -->
+      <section id="tab-remediation" class="tab-pane active">
+        <div class="filter-toolbar">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">All (<span id="count-all">0</span>)</button>
+            <button class="filter-btn filter-crit" data-filter="critical">Critical (<span id="count-crit">0</span>)</button>
+            <button class="filter-btn filter-warn" data-filter="warning">Warnings (<span id="count-warn">0</span>)</button>
+            <button class="filter-btn filter-pass" data-filter="passed">Passed (<span id="count-pass">0</span>)</button>
+          </div>
+        </div>
+        <div class="search-bar-wrap" style="margin-bottom: 10px;">
+          <input type="text" id="directives-search" class="search-input" placeholder="Search directives or issues...">
+        </div>
+
+        <div id="tasks-list" class="tasks-container">
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Auditing active DOM...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Headings Tree Tab -->
+      <section id="tab-headings" class="tab-pane">
+        <div class="headings-header">
+          <div class="heading-summary-badges" id="heading-counts">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+        <div id="headings-tree" class="headings-tree-container">
+          <!-- Tree nodes -->
+        </div>
+      </section>
+
+      <!-- 3. Images Tab -->
+      <section id="tab-images" class="tab-pane">
+        <div class="images-header">
+          <div class="image-stats-row" id="image-stats-row">
+            <!-- Populated via JS -->
+          </div>
+          <div class="image-filter-chips" style="display:flex; gap:6px; margin-bottom:10px;">
+            <button class="filter-btn active img-filter-btn" data-img-filter="all">All Images</button>
+            <button class="filter-btn img-filter-btn" data-img-filter="missing-alt" style="color:#f87171;">Missing Alt Only</button>
+            <button class="filter-btn img-filter-btn" data-img-filter="missing-dim" style="color:#fbbf24;">Missing Dimensions</button>
+          </div>
+        </div>
+        <div id="images-list" class="images-list-container">
+          <!-- Image items -->
+        </div>
+      </section>
+
+      <!-- 4. Links Tab -->
+      <section id="tab-links" class="tab-pane">
+        <div class="links-header">
+          <div class="link-stats-row" id="link-stats-row">
+            <!-- Populated via JS -->
+          </div>
+          <div class="link-filter-chips" style="display:flex; flex-wrap:wrap; gap:6px; margin: 8px 0 10px 0;">
+            <button class="filter-btn active link-filter-btn" data-link-filter="all">All</button>
+            <button class="filter-btn link-filter-btn" data-link-filter="internal">Internal</button>
+            <button class="filter-btn link-filter-btn" data-link-filter="subdomain">Subdomain</button>
+            <button class="filter-btn link-filter-btn" data-link-filter="external">External</button>
+            <button class="filter-btn link-filter-btn" data-link-filter="generic" style="color:#fbbf24;">Generic</button>
+            <button class="filter-btn link-filter-btn" data-link-filter="nofollow">Nofollow</button>
+          </div>
+          <input type="text" id="links-search" class="search-input" placeholder="Search link text or URL...">
+        </div>
+        <div id="links-list" class="links-list-container">
+          <!-- Link items -->
+        </div>
+      </section>
+
+      <!-- 5. SERP & Social Preview Tab -->
+      <section id="tab-serp" class="tab-pane">
+        <div class="preview-card">
+          <div class="preview-header">
+            <h4>Google Search Preview (Desktop)</h4>
+            <span class="preview-badge">SERP Simulation</span>
+          </div>
+          <div class="serp-preview-box">
+            <div class="serp-citation">
+              <span id="serp-favicon" class="serp-fav">🌐</span>
+              <div class="serp-citation-text">
+                <span id="serp-site" class="serp-domain">example.com</span>
+                <span id="serp-url" class="serp-breadcrumbs">https://example.com</span>
+              </div>
+            </div>
+            <h3 id="serp-title" class="serp-title">Page Title Preview</h3>
+            <p id="serp-desc" class="serp-snippet">Page description preview text appears here accurately showing desktop SERP length limits.</p>
+            <div class="serp-meter-row" style="margin-top:12px; display:flex; flex-direction:column; gap:6px; border-top:1px solid #e2e8f0; padding-top:10px;">
+              <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748b;">
+                <span>Title Length: <strong id="serp-title-len" style="color:#1e293b;">0</strong> / 60 chars</span>
+                <span id="serp-title-status" style="font-weight:600;">--</span>
+              </div>
+              <div style="height:5px; background:#e2e8f0; border-radius:3px; overflow:hidden;">
+                <div id="serp-title-bar" style="height:100%; width:0%; background:#10b981; transition:width 0.3s;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748b; margin-top:4px;">
+                <span>Description: <strong id="serp-desc-len" style="color:#1e293b;">0</strong> / 160 chars</span>
+                <span id="serp-desc-status" style="font-weight:600;">--</span>
+              </div>
+              <div style="height:5px; background:#e2e8f0; border-radius:3px; overflow:hidden;">
+                <div id="serp-desc-bar" style="height:100%; width:0%; background:#10b981; transition:width 0.3s;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-header">
+            <h4>Social Share Preview (Open Graph)</h4>
+            <span class="preview-badge">OG Protocol</span>
+          </div>
+          <div class="social-preview-box">
+            <div id="social-img-preview" class="social-img-box">
+              <span class="no-img-text">No og:image specified</span>
+            </div>
+            <div class="social-content">
+              <span id="social-domain" class="social-domain">example.com</span>
+              <h4 id="social-title" class="social-title">Open Graph Title</h4>
+              <p id="social-desc" class="social-desc">Open Graph description text for LinkedIn, Facebook, and Slack previews.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Export Tab -->
+      <section id="tab-export" class="tab-pane">
+        <div class="export-options">
+          <div class="export-card">
+            <div class="export-icon">📄</div>
+            <div class="export-info">
+              <h4>Printable PDF Audit Report</h4>
+              <p>Comprehensive, executive-ready diagnostic report formatted for client presentations or team reviews.</p>
+            </div>
+            <button id="btn-export-pdf" class="btn btn-secondary">Open & Print PDF</button>
+          </div>
+
+          <div class="export-card">
+            <div class="export-icon">💾</div>
+            <div class="export-info">
+              <h4>Download JSON Audit</h4>
+              <p>Full machine-readable diagnostic schema containing all scores, raw metrics, and task directives.</p>
+            </div>
+            <button id="btn-export-json" class="btn btn-secondary">Download JSON</button>
+          </div>
+
+          <div class="export-card">
+            <div class="export-icon">📋</div>
+            <div class="export-info">
+              <h4>Markdown Task Checklist</h4>
+              <p>Copy formatted markdown checklist with checkboxes directly into GitHub Issues, Notion, or Jira.</p>
+            </div>
+            <button id="btn-export-markdown" class="btn btn-secondary">Copy Markdown</button>
+          </div>
+
+          <div class="export-card">
+            <div class="export-icon">📊</div>
+            <div class="export-info">
+              <h4>Download CSV Spreadsheet</h4>
+              <p>Export all findings and developer directives into a clean CSV spreadsheet for Excel or Google Sheets.</p>
+            </div>
+            <button id="btn-export-csv" class="btn btn-secondary">Download CSV</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Feedback Notification -->
+    <div id="toast" class="toast hidden">Copied to clipboard!</div>
+  </div>
+
+  <!-- Extension Scripts -->
+  <script src="../engine/rules.js"></script>
+  <script src="../engine/scorer.js"></script>
+  <script src="../utils/export-helpers.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
